@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipra Sodhou — BSc IT, Curtin University Mauritius</title>
+<meta name="description" content="Final-year BSc Information Technology student at Curtin University Mauritius. Linux administration, Python, SQL and Power BI. Red Hat certified. Projects, experience and contact.">
+<link rel="canonical" href="https://ship824.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shipra Sodhou — BSc IT, Curtin University Mauritius">
+<meta property="og:description" content="I build small tools that watch a system and say plainly what they found. Linux, Python, SQL, Power BI. Red Hat certified.">
+<meta property="og:url" content="https://ship824.github.io/">
+<meta name="theme-color" content="#e4e7e2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11211d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b3a32'/%3E%3Crect x='7' y='10' width='18' height='2' fill='%23e4e7e2'/%3E%3Crect x='7' y='15' width='12' height='2' fill='%238a5100'/%3E%3Crect x='7' y='20' width='15' height='2' fill='%23e4e7e2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------------------------------------------------- */
+:root{
+  --paper:#e4e7e2;        /* instrument faceplate            */
+  --raised:#f1f3ee;       /* lifted surface                  */
+  --ink:#1b3a32;          /* pine ink                        */
+  --ink-soft:#47635d;     /* secondary text, 5.2:1 on paper  */
+  --rule:#c2ccc6;         /* measurement rules               */
+  --signal:#8a5100;       /* ochre, 5.2:1 on paper           */
+  --signal-lift:#b06a08;  /* ochre at display size only      */
+  --measure:66ch;
+  --spine:168px;
+  --gap:clamp(1.75rem,4vw,3.25rem);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#11211d; --raised:#182b26; --ink:#dfe8e3; --ink-soft:#9bb0a9;
+    --rule:#2c443d;  --signal:#e0a34a; --signal-lift:#e0a34a;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- base ------------------------------------------------------ */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-variation-settings:"wdth" 100,"wght" 420;
+  font-size:clamp(1rem,.96rem + .18vw,1.075rem);
+  line-height:1.62;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.75rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;letter-spacing:-.01em}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--raised);padding:.6rem 1rem;border:1px solid var(--ink)}
+
+/* ---------- the spine: shared two-column grid ------------------------- */
+.spine{display:grid;grid-template-columns:minmax(0,var(--spine)) minmax(0,1fr);gap:var(--gap)}
+.spine__key{font-variation-settings:"wdth" 112,"wght" 520;font-size:.86rem;line-height:1.5;color:var(--ink-soft)}
+@media (max-width:760px){
+  .spine{grid-template-columns:1fr;gap:.55rem}
+  .spine__key{font-size:.8rem}
+}
+
+/* ---------- section scaffolding --------------------------------------- */
+.sect{padding-block:clamp(3rem,7vw,5.25rem);border-top:1px solid var(--rule)}
+.sect__head{font-variation-settings:"wdth" 118,"wght" 600;font-size:clamp(1.35rem,1.1rem + 1.1vw,1.9rem);line-height:1.15;letter-spacing:-.015em;margin:0}
+.sect__note{margin:.55rem 0 0;color:var(--ink-soft);font-size:.95rem;max-width:40ch}
+
+/* ---------- leader rows ----------------------------------------------- */
+.lrow{display:flex;align-items:baseline;gap:.55rem;padding:.42rem 0}
+.lrow+.lrow{border-top:1px solid color-mix(in srgb,var(--rule) 55%,transparent)}
+.lrow__k{font-variation-settings:"wdth" 112,"wght" 520;font-size:.84rem;color:var(--ink-soft);white-space:nowrap}
+.lrow__lead{flex:1 1 2rem;min-width:1.25rem;border-bottom:1px dotted var(--rule);transform:translateY(-.3em)}
+.lrow__v{text-align:right;font-variation-settings:"wdth" 100,"wght" 470}
+.lrow__v{text-wrap:balance}
+@media (max-width:620px){
+  .lrow{flex-wrap:wrap;gap:.1rem .5rem}
+  .lrow__lead{display:none}
+  .lrow__k{flex:0 0 100%}
+  .lrow__v{text-align:left;flex:1 1 100%}
+}
+/* long values wrap instead of dangling: dotted rule, left-aligned value */
+.krow{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.35rem 1.5rem;padding:.6rem 0;border-bottom:1px dotted var(--rule)}
+.krow__k{font-variation-settings:"wdth" 112,"wght" 520;font-size:.84rem;line-height:1.8;color:var(--ink-soft)}
+.krow__v{font-variation-settings:"wdth" 100,"wght" 470;min-width:0}
+@media (max-width:620px){.krow{grid-template-columns:1fr;gap:.05rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================ masthead ============================ -->
+<style>
+.mast{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.mast__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.6rem}
+.mast__me{font-variation-settings:"wdth" 110,"wght" 600;letter-spacing:-.01em;font-size:1rem}
+.mast__nav{display:flex;gap:clamp(.9rem,2.5vw,1.6rem);font-size:.9rem;color:var(--ink-soft)}
+.mast__nav a{font-variation-settings:"wdth" 104,"wght" 480;padding:.2rem 0;border-bottom:1px solid transparent}
+.mast__nav a:hover,.mast__nav a:focus-visible{color:var(--ink);border-bottom-color:var(--signal)}
+@media (max-width:560px){.mast__nav a:nth-child(n+4){display:none}}
+</style>
+<header class="mast">
+  <div class="wrap mast__in">
+    <span class="mast__me">Shipra Sodhou</span>
+    <nav class="mast__nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#study">Study</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== hero ============================== -->
+<style>
+.hero{padding-block:clamp(3rem,9vw,6.5rem) clamp(2.5rem,6vw,4rem)}
+.hero__name{
+  margin:0 0 clamp(1.1rem,3vw,1.8rem);
+  font-variation-settings:"wdth" 122,"wght" 640;
+  font-size:clamp(2.6rem,1.1rem + 8.4vw,6.1rem);
+  line-height:.92;letter-spacing:-.035em;
+}
+.hero__lede{margin:0;font-size:clamp(1.18rem,1.02rem + .7vw,1.6rem);line-height:1.38;max-width:34ch;font-variation-settings:"wdth" 103,"wght" 480;letter-spacing:-.012em}
+.hero__sub{margin:1.15rem 0 0;color:var(--ink-soft);max-width:46ch;font-size:.985rem}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27rem);gap:var(--gap) clamp(2rem,5vw,4.5rem);align-items:start;margin-top:clamp(2.25rem,5vw,3.25rem)}
+@media (max-width:860px){.hero__grid{grid-template-columns:1fr}}
+.hero__readout{border-top:1px solid var(--ink)}
+.hero__readout .lrow:first-child{border-top:0}
+.cta{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}
+.cta a{
+  display:inline-block;padding:.62rem 1.05rem;border:1px solid var(--ink);border-radius:3px;
+  font-variation-settings:"wdth" 106,"wght" 520;font-size:.94rem;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.cta a:hover,.cta a:focus-visible{background:var(--ink);color:var(--paper)}
+.cta a.cta--mark{border-color:var(--signal);color:var(--signal)}
+.cta a.cta--mark:hover,.cta a.cta--mark:focus-visible{background:var(--signal);border-color:var(--signal);color:var(--paper)}
+@keyframes rdIn{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
+.hero__readout .lrow{animation:rdIn .5s cubic-bezier(.2,.7,.3,1) both}
+.hero__readout .lrow:nth-child(1){animation-delay:.05s}
+.hero__readout .lrow:nth-child(2){animation-delay:.13s}
+.hero__readout .lrow:nth-child(3){animation-delay:.21s}
+.hero__readout .lrow:nth-child(4){animation-delay:.29s}
+.hero__readout .lrow:nth-child(5){animation-delay:.37s}
+.hero__readout .lrow:nth-child(6){animation-delay:.45s}
+.hero__readout .lrow:nth-child(7){animation-delay:.53s}
+</style>
+<section class="wrap hero">
+  <h1 class="hero__name">Shipra&nbsp;Sodhou</h1>
+  <div class="hero__grid">
+    <div>
+      <p class="hero__lede">I build small tools that watch a system and then say plainly what they found.</p>
+      <p class="hero__sub">So far that has meant a server, a hospital floor plan, a class of students and a quarter of retail sales. Final-year BSc Information Technology at Curtin University Mauritius, Red Hat certified, most at home at a command line.</p>
+      <div class="cta">
+        <a class="cta--mark" href="#projects">See the four projects</a>
+        <a href="https://github.com/ship824" rel="me noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/shipra-sodhou-895846344/" rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero__readout">
+      <div class="lrow"><span class="lrow__k">Based in</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Mauritius</span></div>
+      <div class="lrow"><span class="lrow__k">Studying</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">BSc Information Technology</span></div>
+      <div class="lrow"><span class="lrow__k">At</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Curtin University Mauritius, 2025&ndash;2027</span></div>
+      <div class="lrow"><span class="lrow__k">Recognised</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Vice Chancellor&rsquo;s List</span></div>
+      <div class="lrow"><span class="lrow__k">Certified</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Red Hat RHCSA I and II</span></div>
+      <div class="lrow"><span class="lrow__k">Working with</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Linux, Python, SQL, Power BI</span></div>
+      <div class="lrow"><span class="lrow__k">Looking for</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Internships and graduate roles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ projects ============================ -->
+<style>
+.proj{padding-top:clamp(2rem,5vw,3rem)}
+.proj__item{border-top:1px solid var(--rule);padding:clamp(1.6rem,4vw,2.6rem) 0}
+.proj__item:last-of-type{border-bottom:1px solid var(--rule)}
+.proj__meta{display:flex;flex-direction:column;gap:.75rem}
+.proj__stack{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;line-height:1.7;color:var(--ink-soft);letter-spacing:-.01em}
+.proj__repo{font-variation-settings:"wdth" 104,"wght" 520;font-size:.88rem;color:var(--signal);border-bottom:1px solid color-mix(in srgb,var(--signal) 40%,transparent);align-self:start}
+.proj__repo:hover,.proj__repo:focus-visible{border-bottom-color:var(--signal)}
+.proj__title{margin:0 0 .6rem;font-variation-settings:"wdth" 114,"wght" 580;font-size:clamp(1.3rem,1.08rem + .95vw,1.8rem);line-height:1.14;letter-spacing:-.02em}
+.proj__body{margin:0;max-width:var(--measure)}
+.proj__body+.proj__body{margin-top:.8rem}
+.proj--lead .proj__title{font-size:clamp(1.5rem,1.15rem + 1.5vw,2.3rem)}
+.proj__inside{margin:1.2rem 0 0;padding:0;list-style:none;max-width:var(--measure)}
+.proj__inside li{display:flex;gap:.8rem;padding:.4rem 0;border-top:1px solid color-mix(in srgb,var(--rule) 55%,transparent);font-size:.94rem}
+.proj__inside b{flex:0 0 7.5rem;font-variation-settings:"wdth" 110,"wght" 520;font-weight:inherit;color:var(--ink-soft);font-size:.84rem;line-height:1.75}
+@media (max-width:620px){.proj__inside li{flex-direction:column;gap:.05rem}.proj__inside b{flex:none}}
+</style>
+<section class="wrap sect proj" id="projects">
+  <div class="spine">
+    <p class="spine__key">Four repositories</p>
+    <div>
+      <h2 class="sect__head">Things I have built, and what each one actually does</h2>
+      <p class="sect__note">Every one of these is public. The READMEs include what broke and how I fixed it.</p>
+    </div>
+  </div>
+
+  <article class="spine proj__item proj--lead">
+    <div class="proj__meta">
+      <p class="proj__stack">Python<br>JavaScript<br>HTML, CSS</p>
+      <a class="proj__repo" href="https://github.com/ship824/critical-care-optimisation-app" rel="noopener">View repository</a>
+    </div>
+    <div>
+      <h3 class="proj__title">Critical Care Optimisation System</h3>
+      <p class="proj__body">A browser interface that shows the data structures behind hospital logistics while they are working, instead of describing them. You can watch a route being found, a bucket filling, a heap re-sorting itself.</p>
+      <ul class="proj__inside">
+        <li><b>Hospital plan</b><span>Dijkstra for the shortest route between wards, breadth-first search for levels, depth-first search for cycles in the floor plan.</span></li>
+        <li><b>Patient registry</b><span>A hash table, drawn bucket by bucket, so collisions are visible rather than theoretical.</span></li>
+        <li><b>Triage queue</b><span>A max-heap shown twice at once: as a tree, and as the flat array underneath it.</span></li>
+        <li><b>Sort benchmark</b><span>Sorting algorithms timed against each other across data sizes and starting orders.</span></li>
+      </ul>
+      <p class="proj__body">It runs on the Python standard library alone &mdash; <code>python3 app.py</code>, then open <code>127.0.0.1:8000</code>. Writing it also meant fixing a backtracking bug in the cycle detection that the original module files shipped with, which is documented in the README.</p>
+    </div>
+  </article>
+
+  <article class="spine proj__item">
+    <div class="proj__meta">
+      <p class="proj__stack">Python<br>scikit-learn<br>Streamlit</p>
+      <a class="proj__repo" href="https://github.com/ship824/student-performance-prediction" rel="noopener">View repository</a>
+    </div>
+    <div>
+      <h3 class="proj__title">Student Performance Prediction</h3>
+      <p class="proj__body">Predicts whether a secondary-school student will pass, and the final grade out of twenty they are heading for, from the UCI student performance dataset &mdash; 395 maths students and 649 Portuguese students.</p>
+      <p class="proj__body">It answers both questions twice. Once from background, family and behaviour alone, as an early warning before any marks exist. Then again with the first- and second-period grades added, which is far more accurate. The honest finding is that the second-period grade carries most of that accuracy, so the early-warning model is worth using to rank risk across a whole class and not to judge any one student. The Streamlit app has five pages, including batch scoring of a CSV and a plain account of how each model performs.</p>
+    </div>
+  </article>
+
+  <article class="spine proj__item">
+    <div class="proj__meta">
+      <p class="proj__stack">Power BI<br>DAX<br>Power Query M<br>Python, SQL</p>
+      <a class="proj__repo" href="https://github.com/ship824/powerbi-retail-sales" rel="noopener">View repository</a>
+    </div>
+    <div>
+      <h3 class="proj__title">Retail Sales Analytics</h3>
+      <p class="proj__body">A Power BI model over 24,000 orders from twelve stores across three regions plus an online channel, for an electronics and home-office retailer. Star schema: one fact table, four dimensions.</p>
+      <p class="proj__body">More than forty DAX measures, grouped by the question they answer rather than by table &mdash; revenue growth, margin, store performance, returns &mdash; feeding a two-page report. The <code>.pbix</code> file is deliberately kept out of the repository so the queries and measures stay as readable, diffable text that someone can review line by line.</p>
+    </div>
+  </article>
+
+  <article class="spine proj__item">
+    <div class="proj__meta">
+      <p class="proj__stack">Bash<br>Linux, WSL</p>
+      <a class="proj__repo" href="https://github.com/ship824/linux-server-healthcheck" rel="noopener">View repository</a>
+    </div>
+    <div>
+      <h3 class="proj__title">Linux Server Health Check</h3>
+      <p class="proj__body">One Bash script that answers the only question you have at 3am: is this server fine? CPU, memory, disk space, uptime, system load, running processes and network reachability, printed as a single readout.</p>
+      <p class="proj__body">Built from utilities that are already on the box &mdash; <code>top</code>, <code>free</code>, <code>df</code>, <code>uptime</code>, <code>ps</code>, <code>ping</code> &mdash; so there is nothing to install before you can run it.</p>
+    </div>
+  </article>
+</section>
+
+<!-- =========================== experience =========================== -->
+<style>
+.xp__item{border-top:1px solid var(--rule);padding:clamp(1.4rem,3.5vw,2.1rem) 0}
+.xp__item:last-of-type{border-bottom:1px solid var(--rule)}
+.xp__when{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--ink-soft);line-height:1.7}
+.xp__role{margin:0 0 .35rem;font-variation-settings:"wdth" 112,"wght" 570;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.2;letter-spacing:-.015em}
+.xp__org{display:block;font-variation-settings:"wdth" 104,"wght" 450;font-size:.92rem;color:var(--ink-soft);margin-bottom:.6rem}
+.xp__body{margin:0;max-width:var(--measure)}
+</style>
+<section class="wrap sect" id="experience">
+  <div class="spine">
+    <p class="spine__key">Three roles</p>
+    <div>
+      <h2 class="sect__head">Where I have worked</h2>
+      <p class="sect__note">All of it alongside full-time study, in Mauritius.</p>
+    </div>
+  </div>
+  <div style="margin-top:clamp(2rem,5vw,3rem)">
+    <article class="spine xp__item">
+      <p class="xp__when">Jun &ndash; Jul<br>2026</p>
+      <div>
+        <h3 class="xp__role">IT Intern <span class="xp__org">Mauritius Telecom</span></h3>
+        <p class="xp__body">Linux server administration on live systems: creating and managing users and groups, setting permissions, and the ordinary upkeep that keeps a server answering. The first time my command line had consequences for someone other than me.</p>
+      </div>
+    </article>
+    <article class="spine xp__item">
+      <p class="xp__when">Feb &ndash; Apr<br>2026</p>
+      <div>
+        <h3 class="xp__role">Student Tutor <span class="xp__org">Curtin University Mauritius</span></h3>
+        <p class="xp__body">Helped first-year students through Python &mdash; mostly teaching them to read the error message rather than fear it, to debug their own code, and to get from an idea to something that runs.</p>
+      </div>
+    </article>
+    <article class="spine xp__item">
+      <p class="xp__when">Dec<br>2025</p>
+      <div>
+        <h3 class="xp__role">Administrative Assistant <span class="xp__org">Curtin University Mauritius</span></h3>
+        <p class="xp__body">Data entry and record keeping in Excel, at the volume where you start caring about consistent formatting.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================= skills ============================= -->
+<section class="wrap sect" id="skills">
+  <div class="spine">
+    <p class="spine__key">Day to day</p>
+    <div>
+      <h2 class="sect__head">What I work with</h2>
+      <div style="margin-top:clamp(1.5rem,4vw,2.25rem);border-top:1px solid var(--ink);max-width:48rem">
+        <div class="krow"><span class="krow__k">Languages</span><span class="krow__v">C, C++, Python, Bash, JavaScript, SQL, HTML, CSS</span></div>
+        <div class="krow"><span class="krow__k">Tools</span><span class="krow__v">Docker, Git and GitHub, Power BI, VS Code, PyCharm, PuTTY, virtual machines</span></div>
+        <div class="krow"><span class="krow__k">Systems</span><span class="krow__v">Linux, Windows</span></div>
+        <div class="krow"><span class="krow__k">Interests</span><span class="krow__v">Linux administration, data analysis, DevOps, cloud computing, machine learning, cybersecurity</span></div>
+        <div class="krow"><span class="krow__k">Beyond the keyboard</span><span class="krow__v">Explaining things clearly, solving problems, working in a team</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== study and certs ========================= -->
+<style>
+.ed__item{border-top:1px solid var(--rule);padding:clamp(1.3rem,3.5vw,1.9rem) 0}
+.ed__item:last-of-type{border-bottom:1px solid var(--rule)}
+.ed__when{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--ink-soft);line-height:1.7}
+.ed__name{margin:0 0 .35rem;font-variation-settings:"wdth" 112,"wght" 570;font-size:clamp(1.1rem,1rem + .45vw,1.3rem);line-height:1.2;letter-spacing:-.015em}
+.ed__where{display:block;font-variation-settings:"wdth" 104,"wght" 450;font-size:.92rem;color:var(--ink-soft);margin-bottom:.6rem}
+.ed__body{margin:0;max-width:var(--measure)}
+.ed__body+.ed__body{margin-top:.55rem}
+.certs{margin:clamp(2rem,5vw,3rem) 0 0;padding:0;list-style:none;columns:2;column-gap:clamp(2rem,5vw,4rem)}
+.certs li{break-inside:avoid;padding:.75rem 0;border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.certs b{display:block;font-variation-settings:"wdth" 108,"wght" 550;font-weight:inherit;font-size:.97rem;margin-bottom:.1rem}
+.certs span{font-size:.9rem;color:var(--ink-soft);line-height:1.5;display:block}
+@media (max-width:760px){.certs{columns:1}}
+</style>
+<section class="wrap sect" id="study">
+  <div class="spine">
+    <p class="spine__key">Education</p>
+    <div>
+      <h2 class="sect__head">What I have studied</h2>
+    </div>
+  </div>
+  <div style="margin-top:clamp(2rem,5vw,3rem)">
+    <article class="spine ed__item">
+      <p class="ed__when">2025 &ndash;<br>2027</p>
+      <div>
+        <h3 class="ed__name">BSc Information Technology <span class="ed__where">Curtin University Mauritius &mdash; Vice Chancellor&rsquo;s List</span></h3>
+        <p class="ed__body">Modules that have mattered most so far: Fundamentals of Programming in Python, Unix and C Programming, Introduction to Software Engineering, Cloud Computing, Machine Learning, Information Security, and Database Systems in SQL.</p>
+      </div>
+    </article>
+    <article class="spine ed__item">
+      <p class="ed__when">2022 &ndash;<br>2024</p>
+      <div>
+        <h3 class="ed__name">Cambridge A Levels and O Levels <span class="ed__where">Dr Maurice Cur&eacute; State College</span></h3>
+        <p class="ed__body">A Levels in 2024: Mathematics, Chemistry and Physics, each at A+.</p>
+        <p class="ed__body">O Levels in 2022: eight subjects, six of them at A+ &mdash; Mathematics, Additional Mathematics, Chemistry, Physics, Biology and Hindi, with English and French at A.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="spine" style="margin-top:clamp(2.5rem,6vw,4rem)">
+    <p class="spine__key">Certifications and courses</p>
+    <div>
+      <h2 class="sect__head">What I have been certified in</h2>
+      <ul class="certs">
+        <li><b>Red Hat System Administration I &mdash; RH124 9.3</b><span>Managing files and permissions from the command line, configuring a server, networking, mounting file systems.</span></li>
+        <li><b>Red Hat System Administration II &mdash; RH134 9.3</b><span>Fixing boot problems, server security, file system management, running containers.</span></li>
+        <li><b>AWS Academy Cloud Foundations</b><span>Core cloud computing concepts and services.</span></li>
+        <li><b>Machine Learning, Udemy</b><span>Linear and polynomial regression, model evaluation, unsupervised learning, deep learning.</span></li>
+        <li><b>Software Engineering Job Simulation</b><span>Architecture, security, Python and testing, worked through as a simulated role.</span></li>
+        <li><b>Data Analysis Fundamentals, Microsoft</b><span>Foundations of analysing and presenting data.</span></li>
+        <li><b>Digital Skills: Artificial Intelligence</b><span>Three weeks on AI fundamentals, workplace applications and working alongside AI.</span></li>
+        <li><b>Digital Skills: Cybersecurity</b><span>Security fundamentals, threat detection and safe computing practice.</span></li>
+        <li><b>Youth Leadership Program, Toastmasters</b><span>Speaking, teamwork and running a discussion.</span></li>
+        <li><b>Euclid Mathematics Contest, University of Waterloo</b><span>Competition problem solving under time pressure.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ contact ============================= -->
+<style>
+.contact{padding-bottom:clamp(3.5rem,8vw,6rem)}
+.contact__pitch{margin:0;font-size:clamp(1.18rem,1.02rem + .7vw,1.55rem);line-height:1.34;max-width:36ch;font-variation-settings:"wdth" 106,"wght" 520;letter-spacing:-.015em}
+.contact__rows{margin-top:clamp(1.5rem,4vw,2.25rem);border-top:1px solid var(--ink);max-width:32rem}
+.contact__rows .krow__v a{color:var(--signal);border-bottom:1px solid color-mix(in srgb,var(--signal) 35%,transparent)}
+.contact__rows .krow__v a:hover,.contact__rows .krow__v a:focus-visible{border-bottom-color:var(--signal)}
+.foot{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem;font-size:.86rem;color:var(--ink-soft)}
+.foot p{margin:0;max-width:60ch}
+.foot a{border-bottom:1px solid var(--rule)}
+.foot a:hover,.foot a:focus-visible{color:var(--ink);border-bottom-color:var(--signal)}
+</style>
+<section class="wrap sect contact" id="contact">
+  <div class="spine">
+    <p class="spine__key">Get in touch</p>
+    <div>
+      <h2 class="sect__head">Open to internships and graduate roles</h2>
+      <p class="contact__pitch" style="margin-top:.9rem">Especially anything close to Linux, data or the cloud. I reply to email the same day.</p>
+      <div class="contact__rows">
+        <div class="krow"><span class="krow__k">Email</span><span class="krow__v"><a href="mailto:shipra.sodhou@gmail.com">shipra.sodhou@gmail.com</a></span></div>
+        <div class="krow"><span class="krow__k">GitHub</span><span class="krow__v"><a href="https://github.com/ship824" rel="me noopener">github.com/ship824</a></span></div>
+        <div class="krow"><span class="krow__k">LinkedIn</span><span class="krow__v"><a href="https://www.linkedin.com/in/shipra-sodhou-895846344/" rel="me noopener">shipra-sodhou</a></span></div>
+        <div class="krow"><span class="krow__k">Referees</span><span class="krow__v">Available on request</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Shipra Sodhou, Mauritius. This page is one hand-written HTML file, hosted on GitHub Pages &mdash; the source is in <a href="https://github.com/ship824" rel="noopener">my GitHub</a>.</p>
+</footer>
+</body>
+</html>
