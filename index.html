@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipra Sodhou — BSc IT, Curtin University</title>
-<meta name="description" content="Final-year BSc Information Technology student at Curtin University. Linux administration, Python, SQL and Power BI. Red Hat certified. Projects, experience and contact.">
+<meta name="description" content="Final-year BSc Information Technology student at Curtin University. Skills in Linux administration, Python, SQL and Power BI. Red Hat certified. View my projects, experience and contact details.">
 <link rel="canonical" href="https://ship824.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shipra Sodhou — BSc IT, Curtin University">
-<meta property="og:description" content="I build small tools that watch a system and say plainly what they found. Linux, Python, SQL, Power BI. Red Hat certified.">
+<meta property="og:description" content="I build practical software that solves clear problems. Linux, Python, SQL, Power BI. Red Hat certified.">
 <meta property="og:url" content="https://ship824.github.io/">
 <meta name="theme-color" content="#e4e7e2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11211d" media="(prefers-color-scheme: dark)">
@@ -156,10 +156,10 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
   <h1 class="hero__name">Shipra&nbsp;Sodhou</h1>
   <div class="hero__grid">
     <div>
-      <p class="hero__lede">I build small tools that watch a system and then say plainly what they found.</p>
-      <p class="hero__sub">So far that has meant a server, a hospital floor plan, a class of students and a quarter of retail sales. Final-year BSc Information Technology at Curtin University, Red Hat certified, most at home at a command line.</p>
+      <p class="hero__lede">I build practical software that helps people understand systems and save time.</p>
+      <p class="hero__sub">My projects cover desktop automation, server monitoring, hospital logistics, student performance and retail sales. I am a final-year BSc Information Technology student at Curtin University, Red Hat certified, and comfortable working at the command line.</p>
       <div class="cta">
-        <a class="cta--mark" href="#projects">See the four projects</a>
+        <a class="cta--mark" href="#projects">View my five projects</a>
         <a href="https://github.com/ship824" rel="me noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/shipra-sodhou-895846344/" rel="me noopener">LinkedIn</a>
       </div>
@@ -171,7 +171,6 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
       <div class="lrow"><span class="lrow__k">Recognised</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Vice Chancellor&rsquo;s List</span></div>
       <div class="lrow"><span class="lrow__k">Certified</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Red Hat RHCSA I and II</span></div>
       <div class="lrow"><span class="lrow__k">Working with</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Linux, Python, SQL, Power BI</span></div>
-      <div class="lrow"><span class="lrow__k">Looking for</span><span class="lrow__lead" aria-hidden="true"></span><span class="lrow__v">Internships and graduate roles</span></div>
     </div>
   </div>
 </section>
@@ -196,28 +195,46 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
 </style>
 <section class="wrap sect proj" id="projects">
   <div class="spine">
-    <p class="spine__key">Four repositories</p>
+    <p class="spine__key">Five repositories</p>
     <div>
-      <h2 class="sect__head">Things I have built, and what each one actually does</h2>
-      <p class="sect__note">Every one of these is public. The READMEs include what broke and how I fixed it.</p>
+      <h2 class="sect__head">My projects and what each one does</h2>
+      <p class="sect__note">All of these projects are publicly available on GitHub.</p>
     </div>
   </div>
 
   <article class="spine proj__item proj--lead">
     <div class="proj__meta">
       <p class="proj__stack">Python<br>JavaScript<br>HTML, CSS</p>
+      <a class="proj__repo" href="https://github.com/ship824/memory_asst" rel="noopener">View repository</a>
+    </div>
+    <div>
+      <h3 class="proj__title">Memory Assist</h3>
+      <p class="proj__body">An open-source desktop automation application for Windows and Linux (X11). Users record a task once and replay it whenever needed, which reduces repetitive manual work.</p>
+      <ul class="proj__inside">
+        <li><b>Record and replay</b><span>Captures mouse and keyboard actions and plays them back.</span></li>
+        <li><b>Scheduling</b><span>Runs tasks automatically at chosen times.</span></li>
+        <li><b>Screen reading</b><span>Uses image recognition and OCR to find items and read text on screen.</span></li>
+        <li><b>Screen recording</b><span>Records the screen so that task runs can be reviewed.</span></li>
+      </ul>
+      <p class="proj__body">This was a two-developer project. I focused on Windows development, application testing and user interface improvements, while my collaborator was responsible for Linux (X11) development and testing.</p>
+    </div>
+  </article>
+
+  <article class="spine proj__item">
+    <div class="proj__meta">
+      <p class="proj__stack">Python<br>JavaScript<br>HTML, CSS</p>
       <a class="proj__repo" href="https://github.com/ship824/critical-care-optimisation-app" rel="noopener">View repository</a>
     </div>
     <div>
       <h3 class="proj__title">Critical Care Optimisation System</h3>
-      <p class="proj__body">A browser interface that shows the data structures behind hospital logistics while they are working, instead of describing them. You can watch a route being found, a bucket filling, a heap re-sorting itself.</p>
+      <p class="proj__body">A web interface that shows, step by step, how data structures support hospital logistics. Users can watch a route being found, a hash table filling and a priority queue reordering itself.</p>
       <ul class="proj__inside">
-        <li><b>Hospital plan</b><span>Dijkstra for the shortest route between wards, breadth-first search for levels, depth-first search for cycles in the floor plan.</span></li>
-        <li><b>Patient registry</b><span>A hash table, drawn bucket by bucket, so collisions are visible rather than theoretical.</span></li>
-        <li><b>Triage queue</b><span>A max-heap shown twice at once: as a tree, and as the flat array underneath it.</span></li>
-        <li><b>Sort benchmark</b><span>Sorting algorithms timed against each other across data sizes and starting orders.</span></li>
+        <li><b>Hospital plan</b><span>Finds the shortest route between wards (Dijkstra), maps ward levels (breadth-first search) and detects loops in the floor plan (depth-first search).</span></li>
+        <li><b>Patient registry</b><span>A hash table displayed bucket by bucket, so collisions are easy to see.</span></li>
+        <li><b>Triage queue</b><span>A max-heap shown both as a tree and as the underlying array.</span></li>
+        <li><b>Sort benchmark</b><span>Compares the speed of sorting algorithms across different data sizes and starting orders.</span></li>
       </ul>
-      <p class="proj__body">It runs on the Python standard library alone &mdash; <code>python3 app.py</code>, then open <code>127.0.0.1:8000</code>. Writing it also meant fixing a backtracking bug in the cycle detection that the original module files shipped with, which is documented in the README.</p>
+      <p class="proj__body">It uses only the Python standard library &mdash; <code>python3 app.py</code>, then open <code>127.0.0.1:8000</code>. During development, I also fixed a bug in the cycle detection of the original module files. The fix is documented in the README.</p>
     </div>
   </article>
 
@@ -227,9 +244,10 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
       <a class="proj__repo" href="https://github.com/ship824/student-performance-prediction" rel="noopener">View repository</a>
     </div>
     <div>
-      <h3 class="proj__title">Student Performance Prediction</h3>
-      <p class="proj__body">Predicts whether a secondary-school student will pass, and the final grade out of twenty they are heading for, from the UCI student performance dataset &mdash; 395 maths students and 649 Portuguese students.</p>
-      <p class="proj__body">It answers both questions twice. Once from background, family and behaviour alone, as an early warning before any marks exist. Then again with the first- and second-period grades added, which is far more accurate. The honest finding is that the second-period grade carries most of that accuracy, so the early-warning model is worth using to rank risk across a whole class and not to judge any one student. The Streamlit app has five pages, including batch scoring of a CSV and a plain account of how each model performs.</p>
+      <h3 class="proj__title">Student Performance Prediction System</h3>
+      <p class="proj__body">Helps teachers identify students at risk of failing their final examinations while there is still time to provide additional academic support.</p>
+      <p class="proj__body">The application uses students' grades to date, previous class failures and absences to estimate their likelihood of passing. It also suggests support, such as tutoring or attendance follow-ups. Teachers can assess one student or upload a whole class to see who may need help first.</p>
+      <p class="proj__body">The model was built using 1,044 student records from mathematics and Portuguese courses. In testing, the model achieved approximately 90% accuracy in predicting pass or fail outcomes using data available after the second assessment period. It is designed as a decision-support tool to help teachers prioritise assistance, not to replace professional judgement.</p>
     </div>
   </article>
 
@@ -239,9 +257,9 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
       <a class="proj__repo" href="https://github.com/ship824/powerbi-retail-sales" rel="noopener">View repository</a>
     </div>
     <div>
-      <h3 class="proj__title">Retail Sales Analytics</h3>
-      <p class="proj__body">A Power BI model over 24,000 orders from twelve stores across three regions plus an online channel, for an electronics and home-office retailer. Star schema: one fact table, four dimensions.</p>
-      <p class="proj__body">More than forty DAX measures, grouped by the question they answer rather than by table &mdash; revenue growth, margin, store performance, returns &mdash; feeding a two-page report. The <code>.pbix</code> file is deliberately kept out of the repository so the queries and measures stay as readable, diffable text that someone can review line by line.</p>
+      <h3 class="proj__title">Retail Sales Analytics System</h3>
+      <p class="proj__body">A Power BI report for an electronics and home-office retailer, covering 24,000 orders from twelve stores in three regions and an online channel. The data model uses a star schema with one fact table and four dimension tables.</p>
+      <p class="proj__body">More than forty DAX measures, organised by business question (revenue growth, margin, store performance and returns), feed a two-page report. The <code>.pbix</code> file is left out of the repository on purpose, so that the queries and measures remain readable text that can be reviewed line by line.</p>
     </div>
   </article>
 
@@ -252,8 +270,8 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
     </div>
     <div>
       <h3 class="proj__title">Linux Server Health Check</h3>
-      <p class="proj__body">One Bash script that answers the only question you have at 3am: is this server fine? CPU, memory, disk space, uptime, system load, running processes and network reachability, printed as a single readout.</p>
-      <p class="proj__body">Built from utilities that are already on the box &mdash; <code>top</code>, <code>free</code>, <code>df</code>, <code>uptime</code>, <code>ps</code>, <code>ping</code> &mdash; so there is nothing to install before you can run it.</p>
+      <p class="proj__body">A Bash script that gives a quick view of server health. It reports CPU, memory, disk space, uptime, system load, running processes and network connectivity in a single summary.</p>
+      <p class="proj__body">It uses tools already available on Linux (<code>top</code>, <code>free</code>, <code>df</code>, <code>uptime</code>, <code>ps</code> and <code>ping</code>), so nothing extra needs to be installed.</p>
     </div>
   </article>
 </section>
@@ -271,8 +289,8 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
   <div class="spine">
     <p class="spine__key">Two roles</p>
     <div>
-      <h2 class="sect__head">Where I have worked</h2>
-      <p class="sect__note">All of it alongside full-time study, in Mauritius.</p>
+      <h2 class="sect__head">Work experience</h2>
+      <p class="sect__note">Both roles were completed in Mauritius alongside full-time study.</p>
     </div>
   </div>
   <div style="margin-top:clamp(2rem,5vw,3rem)">
@@ -280,14 +298,14 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
       <p class="xp__when">Jun &ndash; Jul<br>2026</p>
       <div>
         <h3 class="xp__role">DevOps Intern <span class="xp__org">Mauritius Telecom</span></h3>
-        <p class="xp__body">Linux server administration on live systems: creating and managing users and groups, setting permissions, and the ordinary upkeep that keeps a server answering.</p>
+        <p class="xp__body">Administered live Linux servers, including managing users and groups, setting permissions and carrying out routine maintenance.</p>
       </div>
     </article>
     <article class="spine xp__item">
       <p class="xp__when">Feb &ndash; Apr<br>2026</p>
       <div>
         <h3 class="xp__role">Student Tutor <span class="xp__org">Curtin University</span></h3>
-        <p class="xp__body">Helped first-year students through Python &mdash; mostly teaching them to read the error message rather than fear it, to debug their own code, and to get from an idea to something that runs.</p>
+        <p class="xp__body">Supported first-year students learning Python, helping them to understand error messages, debug their own code and turn ideas into working programs.</p>
       </div>
     </article>
     
@@ -299,13 +317,13 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
   <div class="spine">
     <p class="spine__key">Day to day</p>
     <div>
-      <h2 class="sect__head">What I work with</h2>
+      <h2 class="sect__head">Skills and tools</h2>
       <div style="margin-top:clamp(1.5rem,4vw,2.25rem);border-top:1px solid var(--ink);max-width:48rem">
-        <div class="krow"><span class="krow__k">Languages</span><span class="krow__v">C, C++, Python, Bash, JavaScript, SQL, HTML, CSS</span></div>
+        <div class="krow"><span class="krow__k">Languages</span><span class="krow__v">C, C++, Python, Go (Golang), Bash, JavaScript, SQL, HTML, CSS</span></div>
         <div class="krow"><span class="krow__k">Tools</span><span class="krow__v">Docker, Git and GitHub, Power BI, VS Code, PyCharm, PuTTY, virtual machines</span></div>
         <div class="krow"><span class="krow__k">Systems</span><span class="krow__v">Linux, Windows</span></div>
-        <div class="krow"><span class="krow__k">Interests</span><span class="krow__v">Linux administration, data analysis, DevOps, cloud computing, machine learning, cybersecurity</span></div>
-        <div class="krow"><span class="krow__k">Beyond the keyboard</span><span class="krow__v">Explaining things clearly, solving problems, working in a team</span></div>
+        <div class="krow"><span class="krow__k">Interests</span><span class="krow__v">Python, Linux, DevOps, machine learning</span></div>
+        <div class="krow"><span class="krow__k">Other strengths</span><span class="krow__v">Clear communication, problem solving, teamwork</span></div>
       </div>
     </div>
   </div>
@@ -328,9 +346,9 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
 </style>
 <section class="wrap sect" id="study">
   <div class="spine">
-    <p class="spine__key">Education</p>
+    <p class="spine__key">Academic record</p>
     <div>
-      <h2 class="sect__head">What I have studied</h2>
+      <h2 class="sect__head">Education</h2>
     </div>
   </div>
   <div style="margin-top:clamp(2rem,5vw,3rem)">
@@ -338,7 +356,7 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
       <p class="ed__when">2025 &ndash;<br>2027</p>
       <div>
         <h3 class="ed__name">BSc Information Technology <span class="ed__where">Curtin University &mdash; Vice Chancellor&rsquo;s List</span></h3>
-        <p class="ed__body">Modules that have mattered most so far: Fundamentals of Programming in Python, Unix and C Programming, Introduction to Software Engineering, Cloud Computing, Machine Learning, Information Security, and Database Systems in SQL.</p>
+        <p class="ed__body">Key units: Fundamentals of Programming in Python, Unix and C Programming, Introduction to Software Engineering, Cloud Computing, Machine Learning, Information Security, and Database Systems in SQL.</p>
       </div>
     </article>
     <article class="spine ed__item">
@@ -352,19 +370,19 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
   </div>
 
   <div class="spine" style="margin-top:clamp(2.5rem,6vw,4rem)">
-    <p class="spine__key">Certifications and courses</p>
+    <p class="spine__key">Further learning</p>
     <div>
-      <h2 class="sect__head">What I have been certified in</h2>
+      <h2 class="sect__head">Certifications and courses</h2>
       <ul class="certs">
         <li><b>Red Hat System Administration I &mdash; RH124 9.3</b><span>Managing files and permissions from the command line, configuring a server, networking, mounting file systems.</span></li>
-        <li><b>Red Hat System Administration II &mdash; RH134 9.3</b><span>Fixing boot problems, server security, file system management, running containers.</span></li>
+        <li><b>Red Hat System Administration II &mdash; RH134 9.3</b><span>Resolving boot problems, server security, file system management and running containers.</span></li>
         <li><b>AWS Academy Cloud Foundations</b><span>Core cloud computing concepts and services.</span></li>
         <li><b>Machine Learning, Udemy</b><span>Linear and polynomial regression, model evaluation, unsupervised learning, deep learning.</span></li>
-        <li><b>Software Engineering Job Simulation</b><span>Architecture, security, Python and testing, worked through as a simulated role.</span></li>
+        <li><b>Software Engineering Job Simulation</b><span>A simulated role covering architecture, security, Python and testing.</span></li>
         <li><b>Data Analysis Fundamentals, Microsoft</b><span>Foundations of analysing and presenting data.</span></li>
-        <li><b>Digital Skills: Artificial Intelligence</b><span>Three weeks on AI fundamentals, workplace applications and working alongside AI.</span></li>
+        <li><b>Digital Skills: Artificial Intelligence</b><span>A three-week course on AI fundamentals and its use in the workplace.</span></li>
         <li><b>Digital Skills: Cybersecurity</b><span>Security fundamentals, threat detection and safe computing practice.</span></li>
-        <li><b>Youth Leadership Program, Toastmasters</b><span>Speaking, teamwork and running a discussion.</span></li>
+        <li><b>Youth Leadership Program, Toastmasters</b><span>Public speaking, teamwork and leading discussions.</span></li>
         <li><b>Euclid Mathematics Contest, University of Waterloo</b><span>Competition problem solving under time pressure.</span></li>
       </ul>
     </div>
@@ -387,13 +405,11 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
   <div class="spine">
     <p class="spine__key">Get in touch</p>
     <div>
-      <h2 class="sect__head">Open to internships and graduate roles</h2>
-      <p class="contact__pitch" style="margin-top:.9rem">Especially anything close to Linux, data or the cloud. I reply to email the same day.</p>
+      <p class="contact__pitch">I am interested in roles involving Linux, DevOps and machine learning. I reply to emails on the same day.</p>
       <div class="contact__rows">
         <div class="krow"><span class="krow__k">Email</span><span class="krow__v"><a href="mailto:shipra.sodhou@gmail.com">shipra.sodhou@gmail.com</a></span></div>
         <div class="krow"><span class="krow__k">GitHub</span><span class="krow__v"><a href="https://github.com/ship824" rel="me noopener">github.com/ship824</a></span></div>
         <div class="krow"><span class="krow__k">LinkedIn</span><span class="krow__v"><a href="https://www.linkedin.com/in/shipra-sodhou-895846344/" rel="me noopener">shipra-sodhou</a></span></div>
-        <div class="krow"><span class="krow__k">Referees</span><span class="krow__v">Available on request</span></div>
       </div>
     </div>
   </div>
@@ -401,7 +417,7 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospa
 </main>
 
 <footer class="wrap foot">
-  <p>Shipra Sodhou, Mauritius. This page is one hand-written HTML file, hosted on GitHub Pages &mdash; the source is in <a href="https://github.com/ship824" rel="noopener">my GitHub</a>.</p>
+  <p>Shipra Sodhou, Mauritius. This page is a single hand-written HTML file hosted on GitHub Pages. The source is available in <a href="https://github.com/ship824" rel="noopener">my GitHub</a>.</p>
 </footer>
 </body>
 </html>
